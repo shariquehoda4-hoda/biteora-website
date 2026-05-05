@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BITEORA™ — Restaurant Digital Marketing</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#07050f;
+  --s:#0e0b1a;
+  --b:#1e1830;
+  --p:#9B4DFF;
+  --p2:#C77DFF;
+  --pk:#FF6BBA;
+  --g:#FFB4D4;
+  --w:#F0EEFF;
+  --m:#5a5070;
+  --dark:#120f20;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--w);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur{position:fixed;width:10px;height:10px;background:var(--p);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .3s;mix-blend-mode:screen;}
+#cur2{position:fixed;width:36px;height:36px;border:1px solid rgba(155,77,255,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .09s,top .09s,width .2s,height .2s;}
+
+/* SPLASH CANVAS */
+#splash-canvas{position:fixed;inset:0;pointer-events:none;z-index:2;}
+
+/* AMBIENT BG GLOW */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%,rgba(155,77,255,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 80%,rgba(255,107,186,.05) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(155,77,255,.04) 0%,transparent 70%);
+}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;border-bottom:1px solid transparent;}
+nav.sc{background:rgba(7,5,15,.9);border-color:var(--b);backdrop-filter:blur(20px);}
+.nlogo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nbrand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:var(--w);}
+.nbrand span{
+  background:linear-gradient(135deg,var(--p),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nlinks{display:flex;gap:36px;list-style:none;}
+.nlinks a{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--m);text-decoration:none;transition:color .2s;}
+.nlinks a:hover{color:var(--w);}
+.ncta{
+  background:linear-gradient(135deg,var(--p),var(--pk));
+  color:#fff;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;padding:12px 28px;text-decoration:none;
+  transition:all .3s;box-shadow:0 0 30px rgba(155,77,255,.3);border-radius:2px;
+}
+.ncta:hover{box-shadow:0 0 50px rgba(155,77,255,.6);transform:translateY(-2px);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 60px;overflow:hidden;}
+
+.hero-visual{position:absolute;right:0;top:0;bottom:0;width:55%;display:flex;align-items:center;justify-content:center;}
+.hero-orb{
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(155,77,255,.15) 0%,rgba(255,107,186,.08) 50%,transparent 70%);
+  position:absolute;right:-60px;top:50%;transform:translateY(-50%);
+  animation:orbPulse 4s ease-in-out infinite;
+}
+@keyframes orbPulse{0%,100%{transform:translateY(-50%) scale(1);}50%{transform:translateY(-52%) scale(1.06);}}
+
+.food-float{position:absolute;font-size:clamp(60px,7vw,110px);animation:float1 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(155,77,255,.5));}
+.food-float:nth-child(2){top:12%;right:18%;animation-delay:0s;font-size:100px;}
+.food-float:nth-child(3){top:42%;right:6%;animation-delay:1.8s;font-size:85px;}
+.food-float:nth-child(4){bottom:18%;right:28%;animation-delay:3.2s;font-size:78px;}
+.food-float:nth-child(5){top:22%;right:38%;animation-delay:.9s;font-size:65px;opacity:.5;}
+.food-float:nth-child(6){bottom:32%;right:9%;animation-delay:2.5s;font-size:60px;opacity:.4;}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-22px) rotate(4deg);}}
+
+/* GRID BG */
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(155,77,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(155,77,255,.04) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 70% 70% at 30% 50%,black 40%,transparent 100%);
+}
+
+/* HERO CONTENT */
+.hero-content{position:relative;z-index:10;max-width:580px;}
+.h-eyebrow{
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:7px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--p2),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:flex;align-items:center;gap:12px;margin-bottom:24px;
+  opacity:0;animation:fadeUp .9s .2s ease forwards;
+}
+.h-eyebrow::before{content:'';width:28px;height:1px;background:linear-gradient(90deg,var(--p),var(--pk));-webkit-text-fill-color:unset;}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(76px,9.5vw,128px);line-height:.85;margin-bottom:28px;opacity:0;animation:fadeUp .9s .4s ease forwards;}
+h1 .r{
+  background:linear-gradient(135deg,var(--p),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;filter:drop-shadow(0 0 40px rgba(155,77,255,.4));
+}
+h1 .o{-webkit-text-stroke:1px rgba(155,77,255,.25);color:transparent;display:block;}
+.h-sub{font-size:15px;color:var(--m);line-height:1.8;max-width:420px;margin-bottom:44px;opacity:0;animation:fadeUp .9s .6s ease forwards;}
+.h-btns{display:flex;gap:20px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .8s ease forwards;}
+.btn-p{
+  background:linear-gradient(135deg,var(--p),var(--pk));
+  color:#fff;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;padding:18px 44px;text-decoration:none;
+  box-shadow:0 0 40px rgba(155,77,255,.35);transition:all .3s;border-radius:2px;
+}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 0 70px rgba(155,77,255,.6);}
+.btn-g{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--m);text-decoration:none;padding:18px 0;display:flex;align-items:center;gap:8px;transition:color .2s;}
+.btn-g:hover{color:var(--w);}
+.btn-g::after{content:'→';transition:transform .2s;}
+.btn-g:hover::after{transform:translateX(5px);}
+
+/* SCROLL IND */
+.scroll-ind{position:absolute;bottom:36px;left:60px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .8s 1.3s ease forwards;}
+.scroll-line{width:40px;height:1px;background:var(--b);position:relative;overflow:hidden;}
+.scroll-line::after{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:linear-gradient(90deg,var(--p),var(--pk));animation:scrollAnim 2s 1.5s ease-in-out infinite;}
+@keyframes scrollAnim{0%{left:-100%}100%{left:100%}}
+.scroll-txt{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#2a2040;}
+
+/* TICKER */
+.ticker{border-top:1px solid var(--b);border-bottom:1px solid var(--b);padding:16px 0;overflow:hidden;background:var(--bg);}
+.ticker-track{display:flex;gap:56px;animation:tickerAnim 28s linear infinite;white-space:nowrap;}
+.ti{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#2a2040;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.ti .dot{width:4px;height:4px;background:linear-gradient(135deg,var(--p),var(--pk));border-radius:50%;}
+@keyframes tickerAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NUMBERS BAR */
+.nums{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:linear-gradient(135deg,#1a0f2e,#2a1040,#1a0f2e);
+  border-top:1px solid rgba(155,77,255,.2);
+  border-bottom:1px solid rgba(155,77,255,.2);
+}
+.num-i{padding:44px 32px;text-align:center;border-right:1px solid rgba(155,77,255,.1);}
+.num-i:last-child{border-right:none;}
+.nv{
+  font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1;display:block;
+  background:linear-gradient(135deg,var(--w),var(--p2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nl{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(155,77,255,.5);margin-top:6px;display:block;}
+
+/* SECTIONS */
+.sec{padding:120px 60px;position:relative;overflow:hidden;}
+.sec.alt{background:var(--s);}
+.slbl{
+  font-family:'Syne',sans-serif;font-size:10px;letter-spacing:6px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--p),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.slbl::before{content:'';width:20px;height:1px;background:linear-gradient(90deg,var(--p),var(--pk));}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,6vw,86px);line-height:.9;margin-bottom:64px;}
+h2 .grad{
+  background:linear-gradient(135deg,var(--p),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* PRODUCT SCROLL */
+.products-section{overflow:hidden;background:var(--bg);}
+.products-scroll{display:flex;gap:0;animation:scrollProd 32s linear infinite;width:max-content;}
+.products-scroll:hover{animation-play-state:paused;}
+.prod-item{
+  width:300px;height:420px;flex-shrink:0;position:relative;
+  overflow:hidden;display:flex;align-items:flex-end;
+  border-right:1px solid var(--b);cursor:none;
+}
+.prod-bg{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:150px;opacity:.2;transform:scale(1.1);transition:transform .6s,opacity .4s;
+  filter:blur(1px);
+}
+.prod-item:hover .prod-bg{transform:scale(1.22);opacity:.32;}
+.prod-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,5,15,.97) 0%,rgba(7,5,15,.3) 60%,transparent 100%);
+}
+.prod-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 100%,rgba(155,77,255,.2),transparent 60%);
+  opacity:0;transition:opacity .4s;
+}
+.prod-item:hover .prod-glow{opacity:1;}
+.prod-shine{
+  position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(155,77,255,.06),transparent);
+  transition:left .6s ease;
+}
+.prod-item:hover .prod-shine{left:150%;}
+.prod-content{position:relative;z-index:2;padding:28px 24px;}
+.prod-tag{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--p2);margin-bottom:6px;}
+.prod-name{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--w);line-height:1;margin-bottom:6px;}
+.prod-sub{font-size:12px;color:var(--m);}
+.prod-price{margin-top:10px;display:inline-block;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;background:linear-gradient(90deg,var(--p2),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+@keyframes scrollProd{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SERVICES */
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);}
+.srv{background:var(--bg);padding:48px 36px;position:relative;overflow:hidden;transition:background .3s;}
+.srv::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--p),var(--pk));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.srv:hover{background:var(--dark);}
+.srv:hover::before{transform:scaleX(1);}
+.srv-num{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:3px;color:rgba(155,77,255,.1);margin-bottom:24px;}
+.srv-icon{font-size:36px;margin-bottom:18px;display:block;filter:drop-shadow(0 0 16px rgba(155,77,255,.5));}
+.srv-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--w);margin-bottom:10px;}
+.srv-desc{font-size:13px;color:var(--m);line-height:1.7;}
+.srv-cta{margin-top:20px;font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:6px;}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.pc{background:var(--s);border:1px solid var(--b);padding:48px 36px;position:relative;transition:transform .3s,box-shadow .3s;border-radius:4px;}
+.pc:hover{transform:translateY(-8px);box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 40px rgba(155,77,255,.08);}
+.pc.feat{background:linear-gradient(145deg,#1a0f2e,#2a1040);border-color:rgba(155,77,255,.4);box-shadow:0 0 60px rgba(155,77,255,.15);}
+.pbadge{display:inline-block;background:rgba(155,77,255,.1);color:var(--p2);font-family:'Syne',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:5px 12px;margin-bottom:24px;border-radius:2px;}
+.pc.feat .pbadge{background:linear-gradient(135deg,var(--p),var(--pk));color:#fff;box-shadow:0 0 20px rgba(155,77,255,.4);}
+.ptier{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--w);margin-bottom:4px;}
+.pdesc{font-size:12px;color:var(--m);margin-bottom:12px;}
+.pamt{font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:1;}
+.pamt.grad{background:linear-gradient(135deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.pper{font-size:11px;color:var(--m);}
+.pdiv{width:100%;height:1px;background:var(--b);margin:28px 0;}
+.pc.feat .pdiv{background:rgba(155,77,255,.2);}
+.pitems{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px;}
+.pi{font-size:13px;color:var(--m);display:flex;align-items:flex-start;gap:10px;}
+.pi::before{content:'✓';background:linear-gradient(135deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;flex-shrink:0;margin-top:1px;}
+.pbtn{display:block;text-align:center;text-decoration:none;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;padding:16px;color:var(--w);background:rgba(155,77,255,.08);border:1px solid rgba(155,77,255,.2);transition:all .2s;border-radius:2px;}
+.pbtn:hover{background:linear-gradient(135deg,var(--p),var(--pk));border-color:transparent;box-shadow:0 0 30px rgba(155,77,255,.4);}
+.pc.feat .pbtn{background:linear-gradient(135deg,var(--p),var(--pk));border-color:transparent;box-shadow:0 0 30px rgba(155,77,255,.3);}
+
+/* BEFORE/AFTER */
+.ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.ba{background:var(--s);border:1px solid var(--b);overflow:hidden;border-radius:4px;transition:border-color .3s,box-shadow .3s;}
+.ba:hover{border-color:rgba(155,77,255,.3);box-shadow:0 0 40px rgba(155,77,255,.07);}
+.ba-head{padding:14px 22px;background:var(--dark);font-family:'Syne',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--m);border-bottom:1px solid var(--b);}
+.ba-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b);}
+.ba-b,.ba-a{background:var(--s);padding:24px;}
+.ba-a{border-top:2px solid var(--p);}
+.ba-lbl{font-family:'Syne',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#2a2040;margin-bottom:10px;}
+.ba-a .ba-lbl{background:linear-gradient(90deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ba-val{font-family:'Bebas Neue',sans-serif;font-size:48px;color:#1e1830;line-height:1;}
+.ba-a .ba-val{background:linear-gradient(135deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ba-meta{font-size:11px;color:var(--m);margin-top:4px;}
+.ba-foot{text-align:center;padding:12px;font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--p2);border-top:1px solid var(--b);}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b);}
+.tm{background:var(--bg);padding:40px 28px;transition:background .3s;}
+.tm:hover{background:var(--dark);}
+.tm-av{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(155,77,255,.15),rgba(255,107,186,.1));
+  border:1px solid rgba(155,77,255,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;margin-bottom:20px;
+  box-shadow:0 0 24px rgba(155,77,255,.15);
+}
+.tm-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--w);margin-bottom:4px;}
+.tm-role{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;}
+.tm-bio{font-size:12px;color:var(--m);line-height:1.65;}
+
+/* TESTIMONIALS */
+.testi-scroll{display:flex;gap:20px;overflow-x:auto;padding-bottom:20px;scrollbar-width:none;}
+.testi-scroll::-webkit-scrollbar{display:none;}
+.tc{background:var(--s);border:1px solid var(--b);padding:40px 32px;min-width:340px;flex-shrink:0;border-radius:4px;transition:border-color .3s;}
+.tc:hover{border-color:rgba(155,77,255,.3);}
+.tc::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:120px;color:rgba(155,77,255,.07);position:absolute;top:-10px;left:20px;line-height:1;}
+.tc{position:relative;}
+.tstars{font-size:14px;margin-bottom:16px;filter:drop-shadow(0 0 6px rgba(199,125,255,.6));}
+.ttext{font-size:14px;color:var(--m);line-height:1.8;margin-bottom:24px;}
+.tauthor{display:flex;align-items:center;gap:14px;}
+.tav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,rgba(155,77,255,.2),rgba(255,107,186,.1));border:1px solid rgba(155,77,255,.3);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;background-clip:padding-box;}
+.tav-letter{background:linear-gradient(135deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Bebas Neue',sans-serif;font-size:18px;}
+.tname{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--w);}
+.trole{font-size:11px;color:var(--m);}
+
+/* PROCESS */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b);}
+.proc{background:var(--bg);padding:48px 32px;transition:background .3s;}
+.proc:hover{background:var(--dark);}
+.proc-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:rgba(155,77,255,.08);line-height:1;margin-bottom:24px;transition:color .3s;}
+.proc:hover .proc-num{color:rgba(155,77,255,.18);}
+.proc-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--w);margin-bottom:10px;}
+.proc-desc{font-size:13px;color:var(--m);line-height:1.65;}
+
+/* ADDON */
+.addon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.addon{background:var(--s);border:1px solid var(--b);padding:32px 28px;display:flex;gap:20px;align-items:flex-start;border-radius:4px;transition:border-color .3s,transform .3s,box-shadow .3s;}
+.addon:hover{border-color:rgba(155,77,255,.3);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 30px rgba(155,77,255,.06);}
+.addon-icon{font-size:32px;flex-shrink:0;filter:drop-shadow(0 0 12px rgba(155,77,255,.5));}
+.addon-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--w);margin-bottom:6px;}
+.addon-desc{font-size:12px;color:var(--m);line-height:1.65;}
+.addon-price{margin-top:10px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;background:linear-gradient(90deg,var(--p2),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;}
+.faq{border-bottom:1px solid var(--b);}
+.faq-q{padding:24px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;}
+.faq-q-t{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--w);line-height:1.4;}
+.faq-ic{width:28px;height:28px;flex-shrink:0;border:1px solid rgba(155,77,255,.2);display:flex;align-items:center;justify-content:center;color:var(--p2);font-size:18px;transition:transform .3s,background .2s;border-radius:2px;}
+.faq.open .faq-ic{transform:rotate(45deg);background:linear-gradient(135deg,var(--p),var(--pk));color:#fff;border-color:transparent;}
+.faq-a{font-size:13px;color:var(--m);line-height:1.8;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.faq.open .faq-a{max-height:200px;padding-bottom:20px;}
+
+/* CTA */
+.cta-sec{padding:160px 60px;text-align:center;position:relative;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(155,77,255,.08) 0%,transparent 70%);pointer-events:none;}
+.cta-h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,9vw,130px);line-height:.86;margin-bottom:40px;}
+.cta-h2 em{font-style:normal;-webkit-text-stroke:1px rgba(155,77,255,.25);color:transparent;display:block;}
+.cta-h2 strong{background:linear-gradient(135deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-sub{font-size:16px;color:var(--m);max-width:480px;margin:0 auto 52px;line-height:1.8;}
+.cta-btns{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
+.cta-handle{margin-top:48px;font-family:'Syne',sans-serif;font-size:11px;letter-spacing:4px;color:#1e1830;text-transform:uppercase;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--b);padding:60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px;background:var(--dark);}
+.fb{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;color:var(--w);}
+.fb span{background:linear-gradient(135deg,var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.fsub{font-size:10px;color:#1e1830;letter-spacing:2px;text-transform:uppercase;margin-top:4px;font-family:'Syne',sans-serif;}
+.flinks{display:flex;gap:32px;flex-wrap:wrap;}
+.flinks a{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--m);text-decoration:none;transition:color .2s;}
+.flinks a:hover{color:var(--p2);}
+.fcopy{font-size:11px;color:#1e1830;letter-spacing:1px;font-family:'Syne',sans-serif;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:16px 20px;}
+  .nlinks{display:none;}
+  .hero{padding:100px 24px 60px;}
+  .hero-visual{display:none;}
+  .sec{padding:80px 24px;}
+  .nums{grid-template-columns:1fr 1fr;}
+  .srv-grid{grid-template-columns:1fr;}
+  .price-grid{grid-template-columns:1fr;}
+  .ba-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .proc-grid{grid-template-columns:1fr 1fr;}
+  .addon-grid{grid-template-columns:1fr;}
+  .faq-grid{grid-template-columns:1fr;}
+  .cta-sec{padding:100px 24px;}
+  footer{padding:40px 24px;flex-direction:column;text-align:center;}
+  .flinks{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="splash-canvas"></canvas>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nlogo">
+    <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="56" stroke="url(#ng)" stroke-width="1.5" opacity="0.5"/>
+      <path d="M36 36L36 84" stroke="url(#ng)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M36 36Q68 36 68 50Q68 60 36 60" stroke="url(#ng)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M36 60Q72 60 72 72Q72 84 36 84" stroke="url(#ng)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="82" cy="42" r="5" fill="#C77DFF"/>
+      <defs><linearGradient id="ng" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#9B4DFF"/><stop offset="1" stop-color="#FF6BBA"/></linearGradient></defs>
+    </svg>
+    <div class="nbrand">BITE<span>ORA</span>™</div>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="ncta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-visual">
+    <div class="hero-orb"></div>
+    <div class="food-float">🍕</div>
+    <div class="food-float">🍔</div>
+    <div class="food-float">🍜</div>
+    <div class="food-float">🍱</div>
+    <div class="food-float">🥘</div>
+  </div>
+  <div class="hero-content">
+    <div class="h-eyebrow">Restaurant Marketing Experts · Patna</div>
+    <h1>WE MAKE<br><span class="r">RESTAURANTS</span><span class="o">DOMINATE</span></h1>
+    <p class="h-sub">Biteora™ by BiteBoost Digital — Patna's #1 restaurant digital marketing agency. More footfall, more orders, top Google rankings. Guaranteed in 30 days.</p>
+    <div class="h-btns">
+      <a href="#contact" class="btn-p">✦ Book Free Strategy Call</a>
+      <a href="#results" class="btn-g">See Results</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <div class="scroll-txt">Scroll to explore</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ti"><span class="dot"></span>Instagram Reels</div>
+    <div class="ti"><span class="dot"></span>Google Ads</div>
+    <div class="ti"><span class="dot"></span>Zomato Boost</div>
+    <div class="ti"><span class="dot"></span>Local SEO</div>
+    <div class="ti"><span class="dot"></span>Food Photography</div>
+    <div class="ti"><span class="dot"></span>Meta Ads</div>
+    <div class="ti"><span class="dot"></span>Brand Identity</div>
+    <div class="ti"><span class="dot"></span>WhatsApp Marketing</div>
+    <div class="ti"><span class="dot"></span>Influencer Collabs</div>
+    <div class="ti"><span class="dot"></span>360° Virtual Tour</div>
+    <div class="ti"><span class="dot"></span>Instagram Reels</div>
+    <div class="ti"><span class="dot"></span>Google Ads</div>
+    <div class="ti"><span class="dot"></span>Zomato Boost</div>
+    <div class="ti"><span class="dot"></span>Local SEO</div>
+    <div class="ti"><span class="dot"></span>Food Photography</div>
+    <div class="ti"><span class="dot"></span>Meta Ads</div>
+    <div class="ti"><span class="dot"></span>Brand Identity</div>
+    <div class="ti"><span class="dot"></span>WhatsApp Marketing</div>
+    <div class="ti"><span class="dot"></span>Influencer Collabs</div>
+    <div class="ti"><span class="dot"></span>360° Virtual Tour</div>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div class="nums rv">
+  <div class="num-i"><span class="nv">50%+</span><span class="nl">Avg Footfall Increase</span></div>
+  <div class="num-i"><span class="nv">3×</span><span class="nl">Online Orders Growth</span></div>
+  <div class="num-i"><span class="nv">₹56,400Cr</span><span class="nl">India Digital Ad Market</span></div>
+  <div class="num-i"><span class="nv">30 Days</span><span class="nl">To See Real Results</span></div>
+</div>
+
+<!-- PRODUCT SHOWCASE -->
+<div class="products-section">
+  <div class="products-scroll">
+    <div class="prod-item"><div class="prod-bg">🍕</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 01</div><div class="prod-name">REELS &<br>CONTENT</div><div class="prod-sub">8–20 viral Reels/month</div><div class="prod-price">From ₹18,000/mo</div></div></div>
+    <div class="prod-item"><div class="prod-bg">🎯</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 02</div><div class="prod-name">META &<br>GOOGLE ADS</div><div class="prod-sub">Hyper-local campaigns</div><div class="prod-price">10–15% of ad spend</div></div></div>
+    <div class="prod-item"><div class="prod-bg">🍜</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 03</div><div class="prod-name">LOCAL SEO<br>& GMB</div><div class="prod-sub">Rank #1 near you</div><div class="prod-price">Included in Growth+</div></div></div>
+    <div class="prod-item"><div class="prod-bg">🛵</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 04</div><div class="prod-name">ZOMATO &<br>SWIGGY</div><div class="prod-sub">Platform optimisation</div><div class="prod-price">From ₹35,000/mo</div></div></div>
+    <div class="prod-item"><div class="prod-bg">📸</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 05</div><div class="prod-name">FOOD<br>SHOOTS</div><div class="prod-sub">Pro photography + video</div><div class="prod-price">₹15k–₹40k one-time</div></div></div>
+    <div class="prod-item"><div class="prod-bg">✨</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 06</div><div class="prod-name">BRANDING<br>& IDENTITY</div><div class="prod-sub">Logo, menu, packaging</div><div class="prod-price">₹25k–₹90k one-time</div></div></div>
+    <!-- Duplicate -->
+    <div class="prod-item"><div class="prod-bg">🍕</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 01</div><div class="prod-name">REELS &<br>CONTENT</div><div class="prod-sub">8–20 viral Reels/month</div><div class="prod-price">From ₹18,000/mo</div></div></div>
+    <div class="prod-item"><div class="prod-bg">🎯</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 02</div><div class="prod-name">META &<br>GOOGLE ADS</div><div class="prod-sub">Hyper-local campaigns</div><div class="prod-price">10–15% of ad spend</div></div></div>
+    <div class="prod-item"><div class="prod-bg">🍜</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 03</div><div class="prod-name">LOCAL SEO<br>& GMB</div><div class="prod-sub">Rank #1 near you</div><div class="prod-price">Included in Growth+</div></div></div>
+    <div class="prod-item"><div class="prod-bg">🛵</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 04</div><div class="prod-name">ZOMATO &<br>SWIGGY</div><div class="prod-sub">Platform optimisation</div><div class="prod-price">From ₹35,000/mo</div></div></div>
+    <div class="prod-item"><div class="prod-bg">📸</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 05</div><div class="prod-name">FOOD<br>SHOOTS</div><div class="prod-sub">Pro photography + video</div><div class="prod-price">₹15k–₹40k one-time</div></div></div>
+    <div class="prod-item"><div class="prod-bg">✨</div><div class="prod-overlay"></div><div class="prod-glow"></div><div class="prod-shine"></div><div class="prod-content"><div class="prod-tag">Service 06</div><div class="prod-name">BRANDING<br>& IDENTITY</div><div class="prod-sub">Logo, menu, packaging</div><div class="prod-price">₹25k–₹90k one-time</div></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="slbl rv">What We Do</div>
+  <h2 class="rv">FULL-STACK<br><span class="grad">RESTAURANT<br>MARKETING</span></h2>
+  <div class="srv-grid rv">
+    <div class="srv"><div class="srv-num">01</div><span class="srv-icon">🎬</span><div class="srv-name">Reels & Content</div><div class="srv-desc">8–20 viral-ready Reels/month with trending audio, food close-ups, and cultural hooks that stop the scroll and drive footfall.</div><div class="srv-cta">Learn more →</div></div>
+    <div class="srv"><div class="srv-num">02</div><span class="srv-icon">🎯</span><div class="srv-name">Meta & Google Ads</div><div class="srv-desc">Hyper-local ad campaigns targeting hungry customers near your restaurant. ROI tracked every single rupee, every day.</div><div class="srv-cta">Learn more →</div></div>
+    <div class="srv"><div class="srv-num">03</div><span class="srv-icon">📍</span><div class="srv-name">Local SEO & GMB</div><div class="srv-desc">Dominate "restaurants near me" searches. Full Google My Business optimisation, reviews strategy and local ranking.</div><div class="srv-cta">Learn more →</div></div>
+    <div class="srv"><div class="srv-num">04</div><span class="srv-icon">🛵</span><div class="srv-name">Zomato & Swiggy</div><div class="srv-desc">Platform listing optimisation, pro food photography, promotions management and in-app ad campaigns.</div><div class="srv-cta">Learn more →</div></div>
+    <div class="srv"><div class="srv-num">05</div><span class="srv-icon">📸</span><div class="srv-name">Food Photography</div><div class="srv-desc">Professional 1-day shoot — styled food photos + cinematic videos that make customers crave your food instantly.</div><div class="srv-cta">Learn more →</div></div>
+    <div class="srv"><div class="srv-num">06</div><span class="srv-icon">✨</span><div class="srv-name">Branding & Identity</div><div class="srv-desc">Logo, menu design, packaging, brand kit — complete visual identity that makes your restaurant unforgettable.</div><div class="srv-cta">Learn more →</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec alt" id="pricing">
+  <div class="slbl rv">Transparent Pricing</div>
+  <h2 class="rv">CHOOSE YOUR<br><span class="grad">GROWTH PLAN</span></h2>
+  <div class="price-grid rv">
+    <div class="pc"><div class="pbadge">Starter</div><div class="ptier">Starter Pack</div><div class="pdesc">Best for new restaurants</div><div class="pamt grad">₹20k</div><div class="pper">per month + 18% GST</div><div class="pdiv"></div><ul class="pitems"><li class="pi">8 Reels + Stories/month</li><li class="pi">Google My Business Boost</li><li class="pi">Basic Meta Ads Setup</li><li class="pi">Monthly Analytics Report</li><li class="pi">WhatsApp Support</li></ul><a href="#contact" class="pbtn">Get Started</a></div>
+    <div class="pc feat"><div class="pbadge">★ Most Popular</div><div class="ptier">Growth Pack</div><div class="pdesc">For scaling restaurants</div><div class="pamt grad">₹45k</div><div class="pper">per month + 18% GST</div><div class="pdiv"></div><ul class="pitems"><li class="pi">16 Reels + Full Content</li><li class="pi">Meta + Google Full Ads</li><li class="pi">Zomato/Swiggy Optimisation</li><li class="pi">Local SEO Package</li><li class="pi">1 Food Shoot/quarter</li><li class="pi">ROI Dashboard Access</li></ul><a href="#contact" class="pbtn">Get Started</a></div>
+    <div class="pc"><div class="pbadge">Premium</div><div class="ptier">Premium Pack</div><div class="pdesc">Full-service dominance</div><div class="pamt grad">₹90k</div><div class="pper">per month + 18% GST</div><div class="pdiv"></div><ul class="pitems"><li class="pi">Everything in Growth</li><li class="pi">Influencer Campaigns</li><li class="pi">Monthly Food Shoot</li><li class="pi">Website + WhatsApp Orders</li><li class="pi">Full Branding Kit</li><li class="pi">Dedicated Account Manager</li></ul><a href="#contact" class="pbtn">Get Started</a></div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="sec" id="results">
+  <div class="slbl rv">Real Client Data</div>
+  <h2 class="rv">BEFORE &<br><span class="grad">AFTER BITEORA</span></h2>
+  <div class="ba-grid rv">
+    <div class="ba"><div class="ba-head">Rasoi Restaurant, Patna — Instagram Reach</div><div class="ba-cols"><div class="ba-b"><div class="ba-lbl">Before</div><div class="ba-val">420</div><div class="ba-meta">monthly reach</div></div><div class="ba-a"><div class="ba-lbl">After 60 Days</div><div class="ba-val">38K</div><div class="ba-meta">monthly reach</div></div></div><div class="ba-foot">↑ 90× growth in reach</div></div>
+    <div class="ba"><div class="ba-head">Patna Café — Zomato Orders/Day</div><div class="ba-cols"><div class="ba-b"><div class="ba-lbl">Before</div><div class="ba-val">22</div><div class="ba-meta">orders per day</div></div><div class="ba-a"><div class="ba-lbl">After 60 Days</div><div class="ba-val">65</div><div class="ba-meta">orders per day</div></div></div><div class="ba-foot">↑ 195% increase in daily orders</div></div>
+    <div class="ba"><div class="ba-head">Bihar Dhaba, Gaya — Google Ranking</div><div class="ba-cols"><div class="ba-b"><div class="ba-lbl">Before</div><div class="ba-val">#12</div><div class="ba-meta">Google rank</div></div><div class="ba-a"><div class="ba-lbl">After 45 Days</div><div class="ba-val">#2</div><div class="ba-meta">Google rank</div></div></div><div class="ba-foot">↑ Jumped 10 positions on Google</div></div>
+    <div class="ba"><div class="ba-head">Cloud Kitchen, Muzaffarpur — Revenue</div><div class="ba-cols"><div class="ba-b"><div class="ba-lbl">Before</div><div class="ba-val">₹1.2L</div><div class="ba-meta">monthly revenue</div></div><div class="ba-a"><div class="ba-lbl">After 90 Days</div><div class="ba-val">₹3.8L</div><div class="ba-meta">monthly revenue</div></div></div><div class="ba-foot">↑ ₹2.6L extra revenue per month</div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec alt" id="team">
+  <div class="slbl rv">Who We Are</div>
+  <h2 class="rv">MEET THE<br><span class="grad">TEAM</span></h2>
+  <div class="team-grid rv">
+    <div class="tm"><div class="tm-av">🧠</div><div class="tm-name">Aryan Verma</div><div class="tm-role">Founder & Strategy</div><div class="tm-bio">5+ years in digital marketing. Specialises in restaurant growth, local SEO & paid media. Built Biteora to fix Bihar's digital gap.</div></div>
+    <div class="tm"><div class="tm-av">🎬</div><div class="tm-name">Sneha Kumari</div><div class="tm-role">Content & Reels Head</div><div class="tm-bio">Ex-food blogger, 80K+ followers. Creates Reels that go viral. Expert in Hindi + Bhojpuri content that feels real, not salesy.</div></div>
+    <div class="tm"><div class="tm-av">📊</div><div class="tm-name">Rohit Sinha</div><div class="tm-role">Ads & Performance</div><div class="tm-bio">Google & Meta certified. Manages ₹50L+ in ad spend annually. Known for squeezing maximum ROI from every rupee.</div></div>
+    <div class="tm"><div class="tm-av">📸</div><div class="tm-name">Priya Das</div><div class="tm-role">Food Photographer</div><div class="tm-bio">Professional food stylist and photographer. Makes every dish look Michelin-star worthy. Also handles branding & menu design.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="slbl rv">Client Stories</div>
+  <h2 class="rv">WHAT OWNERS<br><span class="grad">SAY</span></h2>
+  <div class="testi-scroll rv">
+    <div class="tc"><div class="tstars">💜💜💜💜💜</div><div class="ttext">In just 45 days, our evening crowd doubled. The Reels went viral in Patna — customers coming just because of Instagram!</div><div class="tauthor"><div class="tav"><div class="tav-letter">R</div></div><div><div class="tname">Rahul Sharma</div><div class="trole">Rasoi Restaurant, Patna</div></div></div></div>
+    <div class="tc"><div class="tstars">💜💜💜💜💜</div><div class="ttext">Zomato orders went from 20/day to 65/day in 2 months. The food photography made our dishes look incredible online.</div><div class="tauthor"><div class="tav"><div class="tav-letter">P</div></div><div><div class="tname">Priya Singh</div><div class="trole">Patna Café & Kitchen</div></div></div></div>
+    <div class="tc"><div class="tstars">💜💜💜💜💜</div><div class="ttext">We were #12 on Google — now consistently #2. The GMB strategy alone was worth every rupee. Bhai level up ho gaya!</div><div class="tauthor"><div class="tav"><div class="tav-letter">M</div></div><div><div class="tname">Mukesh Kumar</div><div class="trole">Bihar Dhaba, Gaya</div></div></div></div>
+    <div class="tc"><div class="tstars">💜💜💜💜💜</div><div class="ttext">Revenue jumped ₹1.2L to ₹3.8L in 3 months. Pehle sirf walk-in pe depend the. Ab orders khud aate hain. Biteora zindabad!</div><div class="tauthor"><div class="tav"><div class="tav-letter">A</div></div><div><div class="tname">Amit Prasad</div><div class="trole">Cloud Kitchen, Muzaffarpur</div></div></div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec alt">
+  <div class="slbl rv">How It Works</div>
+  <h2 class="rv">FROM DAY 1 TO<br><span class="grad">DOMINANCE</span></h2>
+  <div class="proc-grid rv">
+    <div class="proc"><div class="proc-num">01</div><div class="proc-title">Free Strategy Call</div><div class="proc-desc">We audit your online presence, find gaps, and build a custom 30-day roadmap — free, no obligation.</div></div>
+    <div class="proc"><div class="proc-num">02</div><div class="proc-title">Onboarding & Setup</div><div class="proc-desc">We handle GMB, Meta Business, Zomato dashboard, content calendar, and brand guidelines — all of it.</div></div>
+    <div class="proc"><div class="proc-num">03</div><div class="proc-title">Launch in 7 Days</div><div class="proc-desc">First Reels go live in 7 days. Ads run in 10. You sit back and watch your phone ring non-stop.</div></div>
+    <div class="proc"><div class="proc-num">04</div><div class="proc-title">Optimise & Scale</div><div class="proc-desc">Monthly reports with real numbers — footfall, orders, ROI. We continuously scale what's working.</div></div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="sec" id="addons">
+  <div class="slbl rv">Extra Services</div>
+  <h2 class="rv">MORE WAYS<br><span class="grad">WE GROW YOU</span></h2>
+  <div class="addon-grid rv">
+    <div class="addon"><div class="addon-icon">🚁</div><div><div class="addon-name">360° Virtual Tour + Drone</div><div class="addon-desc">Showcase ambience with immersive virtual tour and aerial drone shots. Massive Google Maps boost.</div><div class="addon-price">₹12,000 – ₹25,000 one-time</div></div></div>
+    <div class="addon"><div class="addon-icon">💬</div><div><div class="addon-name">WhatsApp Loyalty Campaigns</div><div class="addon-desc">Birthday offers, repeat order nudges, festival deals — automated sequences that bring customers back weekly.</div><div class="addon-price">₹5,000 – ₹12,000/month</div></div></div>
+    <div class="addon"><div class="addon-icon">⭐</div><div><div class="addon-name">Reputation Management</div><div class="addon-desc">Handle negative reviews, boost 5-star ratings on Google, Zomato & Swiggy. Protect your brand online.</div><div class="addon-price">₹6,000 – ₹10,000/month</div></div></div>
+    <div class="addon"><div class="addon-icon">🌐</div><div><div class="addon-name">Restaurant Website</div><div class="addon-desc">Mobile-first website with digital menu, online ordering, WhatsApp booking, gallery & Google Maps.</div><div class="addon-price">₹25,000 – ₹90,000 one-time</div></div></div>
+    <div class="addon"><div class="addon-icon">🤝</div><div><div class="addon-name">Influencer Campaigns</div><div class="addon-desc">Patna's top food bloggers & micro-influencers (10K–200K). Real reviews, real footfall, real revenue.</div><div class="addon-price">₹8,000 – ₹30,000/campaign</div></div></div>
+    <div class="addon"><div class="addon-icon">🤖</div><div><div class="addon-name">AI-Powered Content</div><div class="addon-desc">Fast Reels generation, personalised offers, automated captions in Hindi & Bhojpuri using AI tools.</div><div class="addon-price">Included in Premium Pack</div></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec alt" id="faq">
+  <div class="slbl rv">Got Questions?</div>
+  <h2 class="rv">FREQUENTLY<br><span class="grad">ASKED</span></h2>
+  <div class="faq-grid rv">
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-t">How soon will I see results?</div><div class="faq-ic">+</div></div><div class="faq-a">Most clients see measurable results in 15–30 days. Reels engagement picks up in week 1. Google ranking improves in 3–6 weeks. Full ROI clear by month 2.</div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-t">Do I pay for ads separately?</div><div class="faq-ic">+</div></div><div class="faq-a">Yes — ad spend goes directly to the platforms. Our fee covers strategy, creatives and management. We recommend ₹8,000–₹20,000/month minimum ad budget.</div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-t">What if I'm not happy?</div><div class="faq-ic">+</div></div><div class="faq-a">30-day notice period, no lock-in. If targets aren't met in month 1, we provide a free strategy revision. Your growth is our priority.</div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-t">Do you work with small dhabas?</div><div class="faq-ic">+</div></div><div class="faq-a">Absolutely. Starter Pack is built for small restaurants. From roadside dhabas to fine-dine — we work with all budgets.</div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-t">How involved do I need to be?</div><div class="faq-ic">+</div></div><div class="faq-a">We handle 90% of everything. You only approve content before it goes live and allow access for food shoots. We do the rest.</div></div>
+    <div class="faq"><div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-t">Do you work outside Patna?</div><div class="faq-ic">+</div></div><div class="faq-a">Yes! We serve all of Bihar — Gaya, Muzaffarpur, Bhagalpur, Darbhanga and more. Digital services available pan-India.</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-h2 rv">READY TO<br><em>FILL YOUR</em><strong>TABLES?</strong></div>
+  <p class="cta-sub rv">Book a free 20-minute strategy call. We'll show you exactly how to grow your restaurant in 30 days — or your first Reel is on us.</p>
+  <div class="cta-btns rv">
+    <a href="https://wa.me/91XXXXXXXXXX" class="btn-p">💬 WhatsApp Us Now</a>
+    <a href="mailto:hello@biteora.com" class="btn-g">Email Us</a>
+  </div>
+  <div class="cta-handle rv">@biteora.digital · biteora.com · Patna, Bihar</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div><div class="fb">BITE<span>ORA</span>™</div><div class="fsub">by BiteBoost Digital</div></div>
+  <div class="flinks">
+    <a href="#services">Services</a><a href="#pricing">Pricing</a>
+    <a href="#results">Results</a><a href="#team">Team</a>
+    <a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </div>
+  <div class="fcopy">© 2026 Biteora™ · Restaurant Marketing · Patna · Bihar</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';},{passive:true});
+(function animCur(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(animCur);})();
+document.querySelectorAll('a,button,.srv,.pc,.addon,.ba,.tm').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';cur2.style.width='64px';cur2.style.height='64px';cur.style.background='linear-gradient(135deg,#9B4DFF,#FF6BBA)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur2.style.width='36px';cur2.style.height='36px';cur.style.background='#9B4DFF';});
+});
+
+// ── PURPLE SPLASH CANVAS ──
+const canvas=document.getElementById('splash-canvas');
+const ctx=canvas.getContext('2d');
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize,{passive:true});
+
+const splashes=[];
+const COLORS=['155,77,255','199,125,255','255,107,186','255,180,212','120,40,255'];
+
+function createSplash(x,y,big=false){
+  const num=big?18:10+Math.floor(Math.random()*8);
+  for(let i=0;i<num;i++){
+    const angle=(Math.PI*2/num)*i+Math.random()*.6;
+    const speed=(big?4:2)+Math.random()*(big?8:5);
+    const col=COLORS[Math.floor(Math.random()*COLORS.length)];
+    splashes.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      r:Math.random()*(big?5:3)+1.5,
+      alpha:0.9,
+      decay:0.012+Math.random()*.018,
+      color:col,
+      trail:[],
+    });
+  }
+}
+
+document.addEventListener('click',e=>createSplash(e.clientX,e.clientY,true));
+document.addEventListener('mousemove',e=>{
+  if(Math.random()<0.05)createSplash(e.clientX,e.clientY,false);
+},{passive:true});
+
+// ambient floating orbs
+const orbs=Array.from({length:6},(_,i)=>({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  r:60+Math.random()*100,
+  vx:(Math.random()-.5)*.4,
+  vy:(Math.random()-.5)*.4,
+  alpha:0.03+Math.random()*.04,
+  color:COLORS[i%COLORS.length],
+}));
+
+function animSplash(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // ambient orbs
+  orbs.forEach(o=>{
+    o.x+=o.vx;o.y+=o.vy;
+    if(o.x<-o.r)o.x=canvas.width+o.r;
+    if(o.x>canvas.width+o.r)o.x=-o.r;
+    if(o.y<-o.r)o.y=canvas.height+o.r;
+    if(o.y>canvas.height+o.r)o.y=-o.r;
+    const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+    g.addColorStop(0,`rgba(${o.color},${o.alpha})`);
+    g.addColorStop(1,`rgba(${o.color},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();
+  });
+
+  // splash particles
+  for(let i=splashes.length-1;i>=0;i--){
+    const s=splashes[i];
+    s.trail.push({x:s.x,y:s.y,a:s.alpha*.5});
+    if(s.trail.length>6)s.trail.shift();
+    // draw trail
+    s.trail.forEach((t,ti)=>{
+      ctx.beginPath();ctx.arc(t.x,t.y,s.r*(ti/s.trail.length)*.7,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${s.color},${t.a*(ti/s.trail.length)*.4})`;ctx.fill();
+    });
+    s.x+=s.vx;s.y+=s.vy;
+    s.vx*=.91;s.vy*=.91;s.vy+=.2;
+    s.alpha-=s.decay;
+    if(s.alpha<=0){splashes.splice(i,1);continue;}
+    // glow ring
+    const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*2.5);
+    g.addColorStop(0,`rgba(${s.color},${s.alpha*.6})`);
+    g.addColorStop(1,`rgba(${s.color},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r*2.5,0,Math.PI*2);ctx.fill();
+    // core
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${s.color},${s.alpha})`;ctx.fill();
+  }
+  requestAnimationFrame(animSplash);
+}
+animSplash();
+
+// ── NAV ──
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',window.scrollY>60),{passive:true});
+
+// ── REVEAL ──
+const rvEls=document.querySelectorAll('.rv');
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.1,rootMargin:'0px 0px -40px 0px'}).observe||rvEls.forEach(r=>r.classList.add('on'));
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+rvEls.forEach(r=>io.observe(r));
+
+// ── FAQ ──
+function toggleFaq(el){
+  const f=el.parentElement,open=f.classList.contains('open');
+  document.querySelectorAll('.faq').forEach(x=>x.classList.remove('open'));
+  if(!open)f.classList.add('open');
+}
+</script>
+</body>
+</html>
